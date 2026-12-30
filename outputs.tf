@@ -13,3 +13,8 @@ output "bucket_tags" {
   description = "The created bucket's tags"
   value       = aws_s3_bucket.my-static-site-bucket.tags
 }
+
+output "available_azs" {
+  description = "availbale azs in the region"
+  value       = data.aws_availability_zones.available.names
+}
