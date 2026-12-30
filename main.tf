@@ -1,22 +1,11 @@
 provider "aws" {
   region  = "eu-west-1"
+  profile = "IamTerraformUser"
 }
 
-/*
-module "vpc" {
-  source  = "terraform-aws-modules/vpc/aws"
-  version = "5.19.0"
+resource "random_pet" "name" {
 
-  name = "example-vpc"
-  cidr = "10.0.0.0/16"
-
-  azs             = ["us-west-2a", "us-west-2b", "us-west-2c"]
-  private_subnets = ["10.0.1.0/24", "10.0.2.0/24"]
-  public_subnets  = ["10.0.101.0/24"]
-
-  enable_dns_hostnames = true
 }
-*/
 
 data "aws_ami" "ubuntu" {
   most_recent = true
@@ -33,11 +22,29 @@ resource "aws_instance" "app_server" {
   ami           = data.aws_ami.ubuntu.id
   instance_type = var.instance_type
 
-  /*vpc_security_group_ids = [module.vpc.default_security_group_id]
-  subnet_id              = module.vpc.private_subnets[0]*/
-
+  vpc_security_group_ids = [aws_security_group.sg-group.id]
 
   tags = {
-    Name = var.instance_name
+    Name = random_pet.name.id
+  }
+}
+
+resource "aws_security_group" "sg-group" {
+  name        = "web-sg"
+  description = "security group to allow public access to the EC2 instance"
+
+  ingress {
+    from_port   = 80
+    to_port     = 80
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  egress {
+    from_port        = 0
+    to_port          = 0
+    protocol         = "-1"
+    cidr_blocks      = ["0.0.0.0/0"]
+    ipv6_cidr_blocks = ["::/0"]
   }
 }
