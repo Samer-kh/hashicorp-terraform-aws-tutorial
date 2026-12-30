@@ -40,10 +40,12 @@ variable "instance_config" {
     instance-1 = {
       instance_type = "t2.micro"
       instance_tag  = "instance-1"
-    },
-    instance-2 = {
-      instance_type = "t2.micro"
-      instance_tag  = "instance-2"
     }
   }
+}
+
+variable "folder_name" {
+  description = "The folder name that will be created inside the EC2 instance"
+  type        = string
+  default     = "cute_cat"
 }
