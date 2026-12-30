@@ -48,9 +48,8 @@ resource "aws_security_group" "sg-group" {
 }
 
 resource "aws_s3_bucket" "my-static-site-bucket" {
-  bucket = var.bucket_name
-
-  tags = var.tags
+  bucket = local.bucket_name
+  tags   = merge(var.tags, local.required_tags)
 }
 
 resource "aws_s3_bucket_public_access_block" "bucket_access" {
