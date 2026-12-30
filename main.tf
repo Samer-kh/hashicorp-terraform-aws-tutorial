@@ -24,9 +24,7 @@ resource "aws_instance" "app_server" {
 
   vpc_security_group_ids = [aws_security_group.sg-group.id]
 
-  tags = {
-    Name = random_pet.name.id
-  }
+  tags = var.tags
 }
 
 resource "aws_security_group" "sg-group" {
