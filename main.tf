@@ -28,14 +28,12 @@ data "aws_availability_zones" "available" {
 }
 
 resource "aws_instance" "app_server" {
-  ami           = data.aws_ami.ubuntu.id
-  instance_type = var.instance_type
-
+  ami                    = data.aws_ami.ubuntu.id
+  instance_type          = var.instance_type
+  count                  = var.instance_count
   vpc_security_group_ids = [aws_security_group.sg-group.id]
-
-  tags = var.tags
-
-  depends_on = [aws_s3_bucket.my-static-site-bucket]
+  tags                   = var.tags
+  depends_on             = [aws_s3_bucket.my-static-site-bucket]
 }
 
 resource "aws_security_group" "sg-group" {

@@ -4,6 +4,12 @@ variable "instance_type" {
   default     = "t2.micro"
 }
 
+variable "instance_count" {
+  description = "the number of instances"
+  type        = number
+  default     = 2
+}
+
 variable "tags" {
   description = "tags to insert to created ressources"
   type        = map(string)
