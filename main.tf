@@ -29,7 +29,7 @@ data "aws_availability_zones" "available" {
 
 resource "aws_instance" "app_server" {
   ami                    = data.aws_ami.ubuntu.id
-  instance_type          = lookup(var.instance_config[each.key], "instance_type", "t2.nano")
+  instance_type          = lookup(var.instance_config[each.key], "instance_type", "t2.nano") == "t2.micro" ? "t2.nano" : "t2.large"
   for_each               = var.instance_config
   vpc_security_group_ids = [aws_security_group.sg-group.id]
   tags                   = var.tags
