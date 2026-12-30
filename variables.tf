@@ -21,3 +21,8 @@ variable "tags" {
     error_message = "nothing other then letters, number and hyphen is allowed"
   }
 }
+
+variable "bucket_name" {
+  type      = string
+  sensitive = true
+}
