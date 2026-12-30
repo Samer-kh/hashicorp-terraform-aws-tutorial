@@ -34,6 +34,8 @@ resource "aws_instance" "app_server" {
   vpc_security_group_ids = [aws_security_group.sg-group.id]
 
   tags = var.tags
+
+  depends_on = [aws_s3_bucket.my-static-site-bucket]
 }
 
 resource "aws_security_group" "sg-group" {
@@ -68,3 +70,4 @@ resource "aws_s3_bucket_public_access_block" "bucket_access" {
   ignore_public_acls      = true
   restrict_public_buckets = true
 }
+
