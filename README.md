@@ -1,2 +1,3 @@
-# hashicorp-terraform-aws-tutorial
-Official Hashicorp Tutorial for Terraform Associate Certification
+# Projet d'apprentissage Terraform
+
+Ce projet a pour objectif d'apprendre Terraform avec AWS dans le cadre de la préparation à la certification Terraform Associate.
