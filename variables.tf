@@ -32,3 +32,18 @@ variable "bucket_name" {
   type      = string
   sensitive = false
 }
+
+variable "instance_config" {
+  description = "a map of instances configuration"
+  type        = map(any)
+  default = {
+    instance-1 = {
+      instance_type = "t2.micro"
+      instance_tag  = "instance-1"
+    },
+    instance-2 = {
+      instance_type = "t2.micro"
+      instance_tag  = "instance-2"
+    }
+  }
+}

@@ -1,6 +1,6 @@
 output "instance_hostname" {
   description = "Private DNS name of the EC2 instance."
-  value       = aws_instance.app_server.*.private_dns
+  value       = {for p in sort(keys(var.instance_config)): p => aws_instance.app_server[p].private_dns}
   sensitive   = false
 }
 
