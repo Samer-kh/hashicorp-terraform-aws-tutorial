@@ -38,3 +38,10 @@ moved {
   to   = module.compute.aws_security_group.sg-group
 }
 
+check "deployment_check" {
+  assert {
+    condition     = length(module.compute.instance_hostname) > 0 && module.storage.bucket_name != ""
+    error_message = "The deployment must include at least one compute instance and a storage bucket."
+  }
+}
+
